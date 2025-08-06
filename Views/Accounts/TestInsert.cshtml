@@ -1,0 +1,104 @@
+@{
+    ViewData["Title"] = "Test Insert Customer";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2>Test Insert Customer vào Database</h2>
+    
+    @if (ViewBag.Steps != null)
+    {
+        <div class="alert alert-info">
+            <h5>Chi tiết các bước thực hiện:</h5>
+            <ol>
+                @foreach (string step in ViewBag.Steps)
+                {
+                    <li>@step</li>
+                }
+            </ol>
+        </div>
+    }
+    
+    @if (ViewBag.Message != null)
+    {
+        <div class="alert @(ViewBag.Message.Contains("✅") ? "alert-success" : "alert-danger")">
+            <h5>Kết quả:</h5>
+            <p>@ViewBag.Message</p>
+            @if (ViewBag.InnerException != null)
+            {
+                <p><strong>Chi tiết lỗi:</strong> @ViewBag.InnerException</p>
+            }
+            @if (ViewBag.StackTrace != null)
+            {
+                <details>
+                    <summary>Stack Trace</summary>
+                    <pre style="font-size: 12px;">@ViewBag.StackTrace</pre>
+                </details>
+            }
+        </div>
+        
+        @if (ViewBag.Customer != null)
+        {
+            var customer = ViewBag.Customer as WebShop.Models.Customer;
+            <div class="alert alert-info">
+                <h6>Thông tin Customer vừa tạo:</h6>
+                <ul>
+                    <li><strong>ID:</strong> @customer.CustomerId</li>
+                    <li><strong>Tên:</strong> @customer.FullName</li>
+                    <li><strong>Email:</strong> @customer.Email</li>
+                    <li><strong>Phone:</strong> @customer.Phone</li>
+                    <li><strong>Active:</strong> @customer.Active</li>
+                    <li><strong>Ngày tạo:</strong> @customer.CreateDate</li>
+                </ul>
+            </div>
+        }
+        
+        @if (ViewBag.CurrentCount != null && ViewBag.NewCount != null)
+        {
+            <div class="alert alert-warning">
+                <h6>Thống kê Database:</h6>
+                <ul>
+                    <li><strong>Số customer trước khi thêm:</strong> @ViewBag.CurrentCount</li>
+                    <li><strong>Số customer sau khi thêm:</strong> @ViewBag.NewCount</li>
+                    <li><strong>Chênh lệch:</strong> @((int)ViewBag.NewCount - (int)ViewBag.CurrentCount)</li>
+                    <li><strong>Customer được tìm thấy:</strong> @(ViewBag.FoundCustomer != null ? "✅ Có" : "❌ Không")</li>
+                </ul>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="alert alert-warning">
+            <p>Chưa thực hiện test. Nhấn nút bên dưới để test insert.</p>
+        </div>
+    }
+    
+    <div class="mt-4">
+        <a href="/test-insert" class="btn btn-primary btn-lg">🧪 Test Insert Customer</a>
+        <a href="/test-database" class="btn btn-info">📊 Kiểm tra Database</a>
+        <a href="/dang-ky.html" class="btn btn-success">✍️ Đăng ký thường</a>
+    </div>
+    
+    <hr class="my-4">
+    
+    <div class="row">
+        <div class="col-md-6">
+            <h4>Các vấn đề có thể gặp:</h4>
+            <ul>
+                <li><strong>SaveChanges return 0</strong> - Không có thay đổi nào được commit</li>
+                <li><strong>ID = 0 sau khi save</strong> - Auto-increment không hoạt động</li>
+                <li><strong>Count không tăng</strong> - Transaction rollback</li>
+                <li><strong>Không tìm thấy record</strong> - Database connection khác nhau</li>
+            </ul>
+        </div>
+        <div class="col-md-6">
+            <h4>Cách khắc phục:</h4>
+            <ul>
+                <li>Kiểm tra connection string</li>
+                <li>Đảm bảo transaction commit</li>
+                <li>Kiểm tra database permissions</li>
+                <li>Verify primary key configuration</li>
+            </ul>
+        </div>
+    </div>
+</div>

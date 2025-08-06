@@ -1,0 +1,1273 @@
+﻿@model WebShop.ModelViews.HomeViewVM
+@{
+    ViewData["Title"] = "H2Fashion - Thời trang hiện đại";
+    List<Product> allProduct = ViewBag.AllProducts;
+}
+
+<!-- Hero Section Begin -->
+<section class="hero-modern">
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <div class="hero-slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('assets/img/hero/baner3.png');">
+                    <div class="container">
+                        <div class="row align-items-center min-vh-100">
+                            <div class="col-lg-6">
+                                <div class="hero-content">
+                                    <span class="hero-badge">Bộ sưu tập mùa hè 2025</span>
+                                    <h1 class="hero-title">Thời trang <span class="text-gradient">hiện đại</span><br>cho phong cách <span class="text-gradient">độc đáo</span></h1>
+                                    <p class="hero-description">Khám phá những thiết kế tinh tế và chất lượng cao, được tạo ra để thể hiện cá tính riêng của bạn.</p>
+                                    <div class="hero-actions">
+                                        <a href="/shop.html" class="btn btn-primary-modern">Khám phá ngay</a>
+                                        <a href="#featured-products" class="btn btn-outline-modern">Xem sản phẩm</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="hero-slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('assets/img/hero/Baner2.png');">
+                    <div class="container">
+                        <div class="row align-items-center min-vh-100">
+                            <div class="col-lg-6">
+                                <div class="hero-content">
+                                    <span class="hero-badge">Bộ sưu tập thu đông 2025</span>
+                                    <h1 class="hero-title">Ấm áp và <span class="text-gradient">sang trọng</span><br>trong từng chi tiết</h1>
+                                    <p class="hero-description">Sự kết hợp hoàn hảo giữa phong cách hiện đại và sự thoải mái, mang đến trải nghiệm mua sắm tuyệt vời.</p>
+                                    <div class="hero-actions">
+                                        <a href="/shop.html" class="btn btn-primary-modern">Mua sắm ngay</a>
+                                        <a href="#about-us" class="btn btn-outline-modern">Về chúng tôi</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+</section>
+<!-- Hero Section End -->
+<!-- Banner Section Begin -->
+<section class="banner spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-7 offset-lg-4">
+                <div class="banner__item enhanced-banner">
+                    <div class="banner__item__pic">
+                        <img class="banner-image" src="assets/img/banner/a1.jpg" alt="Giày thời trang 2025">
+                        <div class="banner__overlay"></div>
+                    </div>
+                    <div class="banner__item__text">
+                        <h2 class="banner-title">Giày thời trang 2025</h2>
+                        <p class="banner-subtitle">Phong cách đỉnh cao</p>
+                        <a href="/Product" class="banner-btn">Khám phá ngay</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="banner__item banner__item--middle enhanced-banner">
+                    <div class="banner__item__pic">
+                        <img class="banner-image" src="assets/img/banner/dep2.jpg" alt="Phụ kiện thời trang">
+                        <div class="banner__overlay"></div>
+                    </div>
+                    <div class="banner__item__text">
+                        <h2 class="banner-title">Phụ kiện độc đáo</h2>
+                        <p class="banner-subtitle">Hoàn thiện phong cách</p>
+                        <a href="/Product" class="banner-btn">Mua sắm ngay</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="banner__item banner__item--last enhanced-banner">
+                    <div class="banner__item__pic">
+                        <img class="banner-image" src="assets/img/banner/ss1.jpg" alt="Bộ sưu tập quần áo 2025">
+                        <div class="banner__overlay"></div>
+                    </div>
+                    <div class="banner__item__text">
+                        <h2 class="banner-title">Quần áo cao cấp 2025</h2>
+                        <p class="banner-subtitle">Xu hướng mới nhất</p>
+                        <a href="/Product" class="banner-btn">Xem bộ sưu tập</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Banner Section End -->
+
+<!-- Featured Products Section Begin -->
+<section class="featured-products spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section-title">
+                    <span class="section-subtitle">Sản phẩm nổi bật</span>
+                    <h2 class="section-main-title">BÁN CHẠY NHẤT</h2>
+                    <p class="section-description">Khám phá những sản phẩm được yêu thích nhất tại H2Fashion</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            @if (Model.Products != null && Model.Products.Count > 0)
+            {
+                @foreach (var category in Model.Products.Take(3))
+                {
+                    @if (category.lsProducts != null && category.lsProducts.Count > 0)
+                    {
+                        var featuredProduct = category.lsProducts.FirstOrDefault();
+                        if (featuredProduct != null)
+                        {
+                            string productUrl = $"/{featuredProduct.Alias}-{featuredProduct.ProductID}.html";
+                            <div class="col-lg-4 col-md-6 col-sm-6">
+                                <div class="featured__item">
+                                    <div class="featured__item__pic">
+                                        <img src="~/images/products/@featuredProduct.Thumb" alt="@featuredProduct.ProductName">
+                                        <div class="featured__item__overlay">
+                                            <div class="featured__item__actions">
+                                                <a href="@productUrl" class="featured__btn">Xem chi tiết</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="featured__item__text">
+                                        <h6 class="featured__category">@category.category.CatName</h6>
+                                        <h5 class="featured__title">@featuredProduct.ProductName</h5>
+                                        <div class="featured__price">
+                                            <span class="current-price">@featuredProduct.Price.Value.ToString("#,##0") VNĐ</span>
+                                        </div>
+                                        <div class="featured__rating">
+                                            <i class="fa fa-star"></i>
+                                            <i class="fa fa-star"></i>
+                                            <i class="fa fa-star"></i>
+                                            <i class="fa fa-star"></i>
+                                            <i class="fa fa-star-o"></i>
+                                            <span>(4.5)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                }
+            }
+        </div>
+        <div class="row">
+            <div class="col-lg-12 text-center">
+                <a href="/shop.html" class="site-btn btn-outline">Xem tất cả sản phẩm</a>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Featured Products Section End -->
+
+<!-- Begin Shipping Info Section -->
+<section class="shipping-info">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="shipping-item">
+                    <div class="shipping-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <div class="shipping-text">
+                        <h5>Miễn phí vận chuyển</h5>
+                        <p>Đơn hàng từ 500.000 VNĐ</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="shipping-item">
+                    <div class="shipping-icon">
+                        <i class="fas fa-undo-alt"></i>
+                    </div>
+                    <div class="shipping-text">
+                        <h5>Đổi trả dễ dàng</h5>
+                        <p>Trong vòng 30 ngày</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="shipping-item">
+                    <div class="shipping-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <div class="shipping-text">
+                        <h5>Hỗ trợ 24/7</h5>
+                        <p>Tư vấn nhiệt tình</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="shipping-item">
+                    <div class="shipping-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="shipping-text">
+                        <h5>Thanh toán an toàn</h5>
+                        <p>Bảo mật 100%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Shipping Info Section End -->
+
+<!-- Begin Shipping Area -->
+<!-- Shipping Area End Here -->
+<!-- Begin Product Area -->
+
+<!-- Product Area End Here -->
+<!-- Begin Product Area -->
+<!-- Begin Banner Area -->
+<!-- Banner Area End Here -->
+<!-- Begin Product Area -->
+<!-- Product Area End Here -->
+<!-- Categories Section Begin -->
+<section class="categories spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3">
+                <div class="categories__text">
+                    <h2 class="categories__title">
+                        Thời trang <br /> 
+                        <span class="highlight-text">Bộ sưu tập mới</span> <br /> 
+                        Phụ kiện
+                    </h2>
+                    <p class="categories__description">
+                        Khám phá xu hướng thời trang mới nhất với những thiết kế độc đáo và chất lượng cao.
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="categories__hot__deal">
+                    <img src="~/assets/img/baner4.png" alt="Hot Deal" />
+                    <div class="hot__deal__sticker">
+                        <span>Giảm giá</span>
+                        <h5>50%</h5>
+                    </div>
+                    <div class="deal__overlay">
+                        <a href="/Product" class="deal__btn">Mua ngay</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 offset-lg-1">
+                <div class="categories__deal__countdown">
+                    <span class="deal__badge">⚡ Flash Sale</span>
+                    <h2 class="deal__title">Giày Adidas Ultra Boost 4.0</h2>
+                    <p class="deal__subtitle">Phiên bản giới hạn - Màu Grey Four</p>
+                    <div class="categories__deal__countdown__timer" id="countdown">
+                        <div class="cd-item">
+                            <span id="days">3</span>
+                            <p>Ngày</p>
+                        </div>
+                        <div class="cd-item">
+                            <span id="hours">1</span>
+                            <p>Giờ</p>
+                        </div>
+                        <div class="cd-item">
+                            <span id="minutes">50</span>
+                            <p>Phút</p>
+                        </div>
+                        <div class="cd-item">
+                            <span id="seconds">18</span>
+                            <p>Giây</p>
+                        </div>
+                    </div>
+                    <div class="deal__price">
+                        <span class="old-price">2.999.000 VNĐ</span>
+                        <span class="new-price">1.499.000 VNĐ</span>
+                    </div>
+                    <a href="/Product" class="primary-btn deal__cta">Mua ngay</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Categories Section End -->
+<!-- Instagram Section Begin -->
+<section class="instagram spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="instagram__pic">
+                    <div class="instagram__pic__item set-bg instagram-item" data-setbg="assets/img/instagram/t3.jpg">
+                        <div class="instagram__overlay">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                    </div>
+                    <div class="instagram__pic__item set-bg instagram-item" data-setbg="assets/img/instagram/eqt2.jpg">
+                        <div class="instagram__overlay">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                    </div>
+                    <div class="instagram__pic__item set-bg instagram-item" data-setbg="assets/img/instagram/na2.jpg">
+                        <div class="instagram__overlay">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                    </div>
+                    <div class="instagram__pic__item set-bg instagram-item" data-setbg="assets/img/instagram/instagram-4.jpg">
+                        <div class="instagram__overlay">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                    </div>
+                    <div class="instagram__pic__item set-bg instagram-item" data-setbg="assets/img/instagram/nu2.jpg">
+                        <div class="instagram__overlay">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                    </div>
+                    <div class="instagram__pic__item set-bg instagram-item" data-setbg="assets/img/instagram/a1.jpg">
+                        <div class="instagram__overlay">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="instagram__text">
+                    <h2>H2Fashion</h2>
+                    <h4>
+                        Đặt sự hài lòng của khách hàng là ưu tiên số 1 trong mọi suy nghĩ hành động của mình” 
+                        là sứ mệnh, là triết lý, chiến lược. luôn cùng H2Fashion tiến bước.
+                    </h4>
+                    <h3></h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Instagram Section End -->
+<!-- Latest Blog Section Begin -->
+<section class="latest spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section-title">
+                    <span class="section-subtitle">Tin tức & Xu hướng</span>
+                    <h2 class="section-main-title">TIN MỚI NHẤT</h2>
+                    <p class="section-description">Cập nhật những xu hướng thời trang mới nhất và tin tức từ H2Fashion</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            @if (Model.TinTucs != null && Model.TinTucs.Count > 0)
+            {
+                @foreach (var item in Model.TinTucs)
+                {
+                    <div class="col-lg-4 col-md-6 col-sm-6">
+                        <div class="blog__item enhanced-blog">
+                            <div class="blog__item__pic">
+                                <img src="~/images/news/@item.Thumb" alt="@item.Title" />
+                                <div class="blog__overlay">
+                                    <div class="blog__date">
+                                        @if (item.CreatedDate.HasValue)
+                                        {
+                                            <span class="day">@item.CreatedDate.Value.Day</span>
+                                            <span class="month">Tháng @item.CreatedDate.Value.Month</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="day">28</span>
+                                            <span class="month">Tháng 7</span>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="blog__item__text">
+                                <div class="blog__meta">
+                                    <span class="blog__category">
+                                        <i class="fas fa-tag"></i>
+                                        Thời trang
+                                    </span>
+                                    <span class="blog__time">
+                                        <i class="fas fa-clock"></i>
+                                        5 phút đọc
+                                    </span>
+                                </div>
+                                <h5 class="blog__title">@item.Title</h5>
+                                <p class="blog__excerpt">
+                                    @if (!string.IsNullOrEmpty(item.Scontents) && item.Scontents.Length > 100)
+                                    {
+                                        @(item.Scontents.Substring(0, 100) + "...")
+                                    }
+                                    else if (!string.IsNullOrEmpty(item.Scontents))
+                                    {
+                                        @item.Scontents
+                                    }
+                                    else
+                                    {
+                                        <text>Nội dung sẽ được cập nhật sớm...</text>
+                                    }
+                                </p>
+                                <a href="/Blog/@item.PostId" class="blog__read-more">
+                                    Đọc thêm 
+                                    <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12 text-center">
+                    <p>Chưa có tin tức nào được cập nhật.</p>
+                </div>
+            }
+        </div>
+        <div class="row">
+            <div class="col-lg-12 text-center">
+                <a href="/Blog" class="site-btn btn-outline">Xem tất cả tin tức</a>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Latest Blog Section End -->
+@section Scripts{
+    <script>
+        $(document).ready(function () {
+            // Script này chỉ chạy nếu có element .product-name
+            if ($(".product-name").length > 0) {
+                $(".product-name").each(function (i) {
+                    var len = $(this).text().trim().length;
+                    if (len > 35) {
+                        $(this).text($(this).text().substr(0, 35) + '...');
+                    }
+                });
+            }
+
+            // Countdown timer functionality
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const targetDate = new Date().getTime() + (3 * 24 * 60 * 60 * 1000) + (1 * 60 * 60 * 1000) + (50 * 60 * 1000) + (18 * 1000);
+                const distance = targetDate - now;
+
+                if (distance > 0) {
+                    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                    $("#days").text(days);
+                    $("#hours").text(hours);
+                    $("#minutes").text(minutes);
+                    $("#seconds").text(seconds);
+                }
+            }
+
+            // Update countdown every second
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            // Smooth scrolling for anchor links
+            $('a[href^="#"]').on('click', function(event) {
+                var target = $(this.getAttribute('href'));
+                if (target.length) {
+                    event.preventDefault();
+                    $('html, body').stop().animate({
+                        scrollTop: target.offset().top - 100
+                    }, 1000);
+                }
+            });
+
+            // Add animation on scroll
+            $(window).scroll(function() {
+                $('.enhanced-banner, .featured__item, .blog__item').each(function() {
+                    var elementTop = $(this).offset().top;
+                    var elementBottom = elementTop + $(this).outerHeight();
+                    var viewportTop = $(window).scrollTop();
+                    var viewportBottom = viewportTop + $(window).height();
+
+                    if (elementBottom > viewportTop && elementTop < viewportBottom) {
+                        $(this).addClass('animate-in');
+                    }
+                });
+            });
+        });
+    </script>
+}
+
+@section Styles {
+    <style>
+        /* Hero Section Enhancements */
+        .hero__subtitle {
+            color: #ff6b35;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .hero__title {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .text-highlight {
+            color: #ff6b35;
+            position: relative;
+        }
+
+        .text-highlight:before {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            z-index: -1;
+        }
+
+        .hero__description {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .btn-enhanced {
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-enhanced:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .social-link {
+            display: inline-block;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            line-height: 45px;
+            text-align: center;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .social-link:hover {
+            background: #ff6b35;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        /* Banner Section Enhancements */
+        .enhanced-banner {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .enhanced-banner.animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .enhanced-banner:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .banner-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .enhanced-banner:hover .banner-image {
+            transform: scale(1.05);
+        }
+
+        .banner__overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(0, 0, 0, 0.3), rgba(255, 107, 53, 0.2));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .enhanced-banner:hover .banner__overlay {
+            opacity: 1;
+        }
+
+        .banner__item__text {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            right: 30px;
+        }
+
+        .banner-title {
+            color: #fff;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .banner-subtitle {
+            color: #fff;
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .banner-btn {
+            background: #ff6b35;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .banner-btn:hover {
+            background: #f7931e;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        /* Featured Products Section */
+        .featured-products {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .section-subtitle {
+            color: #ff6b35;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .section-main-title {
+            font-size: 36px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 50px;
+        }
+
+        .featured__item {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .featured__item.animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .featured__item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .featured__item__pic {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured__item__pic img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .featured__item:hover .featured__item__pic img {
+            transform: scale(1.1);
+        }
+
+        .featured__item__overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .featured__item:hover .featured__item__overlay {
+            opacity: 1;
+        }
+
+        .featured__btn {
+            background: #ff6b35;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .featured__btn:hover {
+            background: #f7931e;
+            transform: scale(1.05);
+        }
+
+        .featured__item__text {
+            padding: 25px;
+        }
+
+        .featured__category {
+            color: #999;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .featured__title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .featured__price {
+            margin-bottom: 15px;
+        }
+
+        .current-price {
+            color: #ff6b35;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .featured__rating {
+            color: #ffd700;
+        }
+
+        .featured__rating span {
+            color: #999;
+            font-size: 14px;
+            margin-left: 5px;
+        }
+
+        /* Shipping Info Section */
+        .shipping-info {
+            background: #fff;
+            padding: 60px 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+
+        .shipping-item {
+            display: flex;
+            align-items: center;
+            text-align: left;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .shipping-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .shipping-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: #fff;
+            font-size: 24px;
+        }
+
+        .shipping-text h5 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .shipping-text p {
+            color: #666;
+            margin: 0;
+        }
+
+        /* Categories Section Enhancements */
+        .categories__title {
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #333;
+        }
+
+        .highlight-text {
+            color: #ff6b35;
+            position: relative;
+        }
+
+        .categories__description {
+            color: #666;
+            font-size: 16px;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        .deal__overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .categories__hot__deal:hover .deal__overlay {
+            opacity: 1;
+        }
+
+        .deal__btn {
+            background: #ff6b35;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .deal__badge {
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .deal__title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .deal__subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .cd-item {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            margin: 0 5px;
+            padding: 15px 10px;
+            text-align: center;
+            min-width: 70px;
+        }
+
+        .cd-item span {
+            display: block;
+            font-size: 24px;
+            font-weight: 700;
+            color: #ff6b35;
+            margin-bottom: 5px;
+        }
+
+        .cd-item p {
+            font-size: 12px;
+            color: #666;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .deal__price {
+            margin: 20px 0;
+        }
+
+        .old-price {
+            color: #999;
+            text-decoration: line-through;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+
+        .new-price {
+            color: #ff6b35;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .deal__cta {
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 50px;
+        }
+
+        /* Instagram Section Enhancements */
+        .instagram-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .instagram-item:hover {
+            transform: scale(1.05);
+        }
+
+        .instagram__overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 107, 53, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .instagram-item:hover .instagram__overlay {
+            opacity: 1;
+        }
+
+        .instagram__overlay i {
+            color: #fff;
+            font-size: 24px;
+        }
+
+        .brand__logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .brand__icon {
+            color: #ff6b35;
+            font-size: 48px;
+        }
+
+        .brand__name {
+            font-size: 32px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .brand__description {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .brand__stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .stat__item {
+            text-align: center;
+        }
+
+        .stat__number {
+            display: block;
+            font-size: 24px;
+            font-weight: 700;
+            color: #ff6b35;
+            margin-bottom: 5px;
+        }
+
+        .stat__label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        .follow-btn {
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .follow-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        /* Blog Section Enhancements */
+        .enhanced-blog {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .enhanced-blog.animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .enhanced-blog:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .blog__item__pic {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blog__item__pic img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .enhanced-blog:hover .blog__item__pic img {
+            transform: scale(1.1);
+        }
+
+        .blog__overlay {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        .blog__date {
+            background: #ff6b35;
+            color: #fff;
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(255, 107, 53, 0.3);
+        }
+
+        .blog__date .day {
+            display: block;
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .blog__date .month {
+            display: block;
+            font-size: 10px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .blog__item__text {
+            padding: 25px;
+        }
+
+        .blog__meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .blog__category,
+        .blog__time {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .blog__category i,
+        .blog__time i {
+            margin-right: 5px;
+            color: #ff6b35;
+        }
+
+        .blog__title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .blog__excerpt {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .blog__read-more {
+            color: #ff6b35;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .blog__read-more:hover {
+            color: #f7931e;
+        }
+
+        .blog__read-more i {
+            margin-left: 5px;
+            transition: transform 0.3s ease;
+        }
+
+        .blog__read-more:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Button Styles */
+        .site-btn {
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            color: #fff;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .site-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #ff6b35;
+            color: #ff6b35;
+        }
+
+        .btn-outline:hover {
+            background: #ff6b35;
+            color: #fff;
+        }
+
+        /* Responsive Enhancements */
+        @@media (max-width: 768px) {
+            .hero__title {
+                font-size: 32px;
+            }
+
+            .section-main-title {
+                font-size: 28px;
+            }
+
+            .categories__title {
+                font-size: 28px;
+            }
+
+            .brand__stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .shipping-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .shipping-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+
+        /* Animation Delays */
+        .enhanced-banner:nth-child(1) { transition-delay: 0.1s; }
+        .enhanced-banner:nth-child(2) { transition-delay: 0.2s; }
+        .enhanced-banner:nth-child(3) { transition-delay: 0.3s; }
+
+        .featured__item:nth-child(1) { transition-delay: 0.1s; }
+        .featured__item:nth-child(2) { transition-delay: 0.2s; }
+        .featured__item:nth-child(3) { transition-delay: 0.3s; }
+
+        .enhanced-blog:nth-child(1) { transition-delay: 0.1s; }
+        .enhanced-blog:nth-child(2) { transition-delay: 0.2s; }
+        .enhanced-blog:nth-child(3) { transition-delay: 0.3s; }
+    </style>
+}
+
+

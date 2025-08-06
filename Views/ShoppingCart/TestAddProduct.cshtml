@@ -1,0 +1,85 @@
+@{
+    ViewData["Title"] = "Test Add Product to Cart";
+    Layout = "_Layout";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card">
+                <div class="card-header">
+                    <h4>🛒 Test Thêm Sản Phẩm Vào Giỏ Hàng</h4>
+                </div>
+                <div class="card-body">
+                    <h5>1. Kiểm tra sản phẩm có sẵn</h5>
+                    <a href="/ShoppingCart/test-products" class="btn btn-info">Xem Danh Sách Sản Phẩm</a>
+                    
+                    <hr class="my-4">
+
+                    <h5>2. Test thêm sản phẩm</h5>
+                    <form id="testAddToCartForm">
+                        <div class="mb-3">
+                            <label class="form-label">Product ID</label>
+                            <input type="number" class="form-control" id="productID" name="productID" value="1" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Số lượng</label>
+                            <input type="number" class="form-control" id="amount" name="amount" value="1" min="1">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Test Thêm Vào Giỏ</button>
+                    </form>
+                    
+                    <hr class="my-4">
+
+                    <h5>3. Kiểm tra giỏ hàng</h5>
+                    <a href="/ShoppingCart" class="btn btn-success">Xem Giỏ Hàng</a>
+                    
+                    <hr class="my-4">
+                    
+                    <div id="testResults" style="display: none;">
+                        <h5>📊 Kết quả Test</h5>
+                        <div id="resultMessage" class="alert"></div>
+                        <pre id="resultDetail"></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+$(document).ready(function() {
+    $('#testAddToCartForm').on('submit', function(e) {
+        e.preventDefault();
+        
+        var productID = $('#productID').val();
+        var amount = $('#amount').val();
+        
+        $('#testResults').show();
+        $('#resultMessage').html('<i class="fas fa-spinner fa-spin"></i> Đang test...').removeClass().addClass('alert alert-info');
+        
+        $.ajax({
+            url: '/api/cart/add',
+            type: 'POST',
+            data: {
+                productID: productID,
+                amount: amount
+            },
+            success: function(response) {
+                if (response.success) {
+                    $('#resultMessage').html('✅ Thêm sản phẩm thành công!').removeClass().addClass('alert alert-success');
+                    $('#resultDetail').text('Response: ' + JSON.stringify(response, null, 2));
+                } else {
+                    $('#resultMessage').html('❌ Thêm sản phẩm thất bại: ' + (response.message || 'Lỗi không xác định')).removeClass().addClass('alert alert-danger');
+                    $('#resultDetail').text('Response: ' + JSON.stringify(response, null, 2));
+                }
+            },
+            error: function(xhr, status, error) {
+                $('#resultMessage').html('❌ Lỗi AJAX: ' + error).removeClass().addClass('alert alert-danger');
+                $('#resultDetail').text('Status: ' + status + '\nError: ' + error + '\nResponse: ' + xhr.responseText);
+            }
+        });
+    });
+});
+</script>

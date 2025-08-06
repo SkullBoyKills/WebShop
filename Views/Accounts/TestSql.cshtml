@@ -1,0 +1,84 @@
+@{
+    ViewData["Title"] = "Test SQL Direct";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2>Test SQL Trực tiếp vào Database</h2>
+    
+    @if (ViewBag.Steps != null)
+    {
+        <div class="alert alert-info">
+            <h5>Chi tiết các bước thực hiện:</h5>
+            <ol>
+                @foreach (string step in ViewBag.Steps)
+                {
+                    <li>@step</li>
+                }
+            </ol>
+        </div>
+    }
+    
+    @if (ViewBag.Message != null)
+    {
+        <div class="alert @(ViewBag.Message.Contains("✅") ? "alert-success" : "alert-danger")">
+            <h5>Kết quả:</h5>
+            <p>@ViewBag.Message</p>
+            @if (ViewBag.InnerException != null)
+            {
+                <p><strong>Chi tiết lỗi:</strong> @ViewBag.InnerException</p>
+            }
+        </div>
+        
+        @if (ViewBag.FoundCustomer != null)
+        {
+            var customer = ViewBag.FoundCustomer as WebShop.Models.Customer;
+            <div class="alert alert-success">
+                <h6>Customer được tìm thấy:</h6>
+                <ul>
+                    <li><strong>ID:</strong> @customer.CustomerId</li>
+                    <li><strong>Tên:</strong> @customer.FullName</li>
+                    <li><strong>Email:</strong> @customer.Email</li>
+                    <li><strong>Phone:</strong> @customer.Phone</li>
+                    <li><strong>Active:</strong> @customer.Active</li>
+                    <li><strong>Ngày tạo:</strong> @customer.CreateDate</li>
+                </ul>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="alert alert-warning">
+            <p>Chưa thực hiện test. Nhấn nút bên dưới để test SQL direct.</p>
+        </div>
+    }
+    
+    <div class="mt-4">
+        <a href="/test-sql" class="btn btn-warning btn-lg">⚡ Test SQL Direct</a>
+        <a href="/test-insert" class="btn btn-primary">🧪 Test Entity Framework</a>
+        <a href="/test-database" class="btn btn-info">📊 Kiểm tra Database</a>
+    </div>
+    
+    <hr class="my-4">
+    
+    <div class="row">
+        <div class="col-md-6">
+            <h4>Mục đích test SQL:</h4>
+            <ul>
+                <li>Bypass Entity Framework để test database trực tiếp</li>
+                <li>Xác định vấn đề là ở EF hay database</li>
+                <li>Kiểm tra connection string thực tế</li>
+                <li>Verify SQL permissions</li>
+            </ul>
+        </div>
+        <div class="col-md-6">
+            <h4>So sánh kết quả:</h4>
+            <ul>
+                <li><strong>SQL thành công, EF thất bại</strong> → Vấn đề EF configuration</li>
+                <li><strong>Cả 2 đều thất bại</strong> → Vấn đề database/connection</li>
+                <li><strong>Cả 2 đều thành công</strong> → Vấn đề ở form đăng ký</li>
+                <li><strong>EF thành công, SQL thất bại</strong> → Hiếm gặp</li>
+            </ul>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,139 @@
+@model WebShop.Models.Product
+
+@{
+    ViewData["Title"] = "Debug Create Product";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>🐛 Debug Create Product Form</h4>
+                </div>
+                <div class="card-body">
+                    @if(!string.IsNullOrEmpty(ViewBag.Message))
+                    {
+                        <div class="alert alert-info">
+                            <strong>@ViewBag.Message</strong>
+                        </div>
+                    }
+
+                    <form asp-controller="AdminProducts" asp-action="Create" method="post" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        
+                        <h5>📝 Basic Product Info</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="ProductName">Tên sản phẩm *</label>
+                                    <input asp-for="ProductName" class="form-control" value="Test Product @DateTime.Now.ToString("HHmmss")">
+                                    <span asp-validation-for="ProductName" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="ShortDesc">Mô tả ngắn *</label>
+                                    <input asp-for="ShortDesc" class="form-control" value="Test description">
+                                    <span asp-validation-for="ShortDesc" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label asp-for="Price">Giá *</label>
+                                    <input asp-for="Price" class="form-control" type="number" value="100000">
+                                    <span asp-validation-for="Price" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label asp-for="CatID">Danh mục *</label>
+                                    <select asp-for="CatID" class="form-control" asp-items="ViewBag.DanhMuc">
+                                        <option value="">-- Chọn danh mục --</option>
+                                    </select>
+                                    <span asp-validation-for="CatID" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label asp-for="UnitsInStock">Số lượng *</label>
+                                    <input asp-for="UnitsInStock" class="form-control" type="number" value="100">
+                                    <span asp-validation-for="UnitsInStock" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Upload ảnh</label>
+                                    <input name="fThumb" type="file" class="form-control-file">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="Kichco">Size</label>
+                                    <input asp-for="Kichco" class="form-control" value="M,L,XL">
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Thêm Sản Phẩm
+                        </button>
+                        <a href="/Admin/AdminProducts" class="btn btn-secondary">
+                            <i class="fas fa-list"></i> Danh sách
+                        </a>
+                    </form>
+
+                    @if(ViewBag.Steps != null)
+                    {
+                        <hr class="my-4">
+                        <h5>📊 Debug Info</h5>
+                        <ul class="list-group">
+                            @foreach(string step in ViewBag.Steps)
+                            {
+                                <li class="list-group-item">@step</li>
+                            }
+                        </ul>
+                    }
+
+                    @if(ViewBag.Categories != null)
+                    {
+                        <hr class="my-4">
+                        <h5>📂 Available Categories</h5>
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Published</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach(var cat in ViewBag.Categories)
+                                    {
+                                        <tr>
+                                            <td>@cat.CatID</td>
+                                            <td>@cat.CatName</td>
+                                            <td>@cat.Published</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

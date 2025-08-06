@@ -1,0 +1,78 @@
+@{
+    ViewData["Title"] = "Check Categories";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>📂 Check Categories</h4>
+                </div>
+                <div class="card-body">
+                    @if(!string.IsNullOrEmpty(ViewBag.Message))
+                    {
+                        <div class="alert alert-info">
+                            <strong>@ViewBag.Message</strong>
+                        </div>
+                    }
+
+                    <div class="mb-3">
+                        <a href="/Admin/AdminProducts/check-categories" class="btn btn-primary">Refresh Check</a>
+                        <a href="/Admin/AdminProducts/debug-product-insert" class="btn btn-info">Debug Product Insert</a>
+                        <a href="/Admin/AdminProducts/Create" class="btn btn-success">Create Product</a>
+                    </div>
+
+                    @if(ViewBag.Steps != null)
+                    {
+                        <h5>📊 Check Results</h5>
+                        <ul class="list-group mb-4">
+                            @foreach(string step in ViewBag.Steps)
+                            {
+                                <li class="list-group-item">@step</li>
+                            }
+                        </ul>
+                    }
+
+                    @if(ViewBag.Categories != null)
+                    {
+                        <h5>📂 Categories List</h5>
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Published</th>
+                                        <th>Products</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach(var cat in ViewBag.Categories)
+                                    {
+                                        <tr class="@(cat.Published ? "" : "table-warning")">
+                                            <td>@cat.CatID</td>
+                                            <td>@cat.CatName</td>
+                                            <td>
+                                                @if(cat.Published)
+                                                {
+                                                    <span class="badge badge-success">Published</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge badge-warning">Unpublished</span>
+                                                }
+                                            </td>
+                                            <td>@cat.ProductCount</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

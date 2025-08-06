@@ -1,0 +1,375 @@
+@model WebShop.ModelViews.RegisterVM
+
+@{
+    ViewData["Title"] = "Đăng ký tài khoản";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<main class="main-content">
+    <section class="register-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 col-xl-9">
+                    <div class="register-card">
+                        <div class="register-header">
+                            <div class="register-logo">
+                                <img src="~/assets/images/logo/H2Fashion-nhat.png" alt="H2Fashion" class="logo-img">
+                                <h2 class="register-title">Tạo tài khoản mới</h2>
+                                <p class="register-subtitle">Tham gia cộng đồng thời trang H2Fashion</p>
+                            </div>
+                        </div>
+                        
+                        <div class="register-body">
+                            <form asp-action="DangKyTaiKhoan" class="register-form">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <div class="input-group">
+                                                <div class="input-icon">
+                                                    <i class="fas fa-user"></i>
+                                                </div>
+                                                <div class="input-field">
+                                                    <label asp-for="FullName" class="form-label">Họ và tên *</label>
+                                                    <input asp-for="FullName" type="text" class="form-control" placeholder="Nhập họ và tên của bạn" />
+                                                    <span asp-validation-for="FullName" class="text-danger"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <div class="input-group">
+                                                <div class="input-icon">
+                                                    <i class="fas fa-envelope"></i>
+                                                </div>
+                                                <div class="input-field">
+                                                    <label asp-for="Email" class="form-label">Email *</label>
+                                                    <input asp-for="Email" type="email" class="form-control" placeholder="example@email.com" />
+                                                    <span asp-validation-for="Email" class="text-danger"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <div class="input-group">
+                                                <div class="input-icon">
+                                                    <i class="fas fa-phone"></i>
+                                                </div>
+                                                <div class="input-field">
+                                                    <label asp-for="Phone" class="form-label">Số điện thoại *</label>
+                                                    <input asp-for="Phone" type="tel" class="form-control" placeholder="0xxx xxx xxx" />
+                                                    <span asp-validation-for="Phone" class="text-danger"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <div class="input-group">
+                                                <div class="input-icon">
+                                                    <i class="fas fa-lock"></i>
+                                                </div>
+                                                <div class="input-field">
+                                                    <label asp-for="Password" class="form-label">Mật khẩu *</label>
+                                                    <input asp-for="Password" type="password" class="form-control" placeholder="Tối thiểu 6 ký tự" />
+                                                    <span asp-validation-for="Password" class="text-danger"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <div class="input-group">
+                                                <div class="input-icon">
+                                                    <i class="fas fa-key"></i>
+                                                </div>
+                                                <div class="input-field">
+                                                    <label asp-for="ConfirmPassword" class="form-label">Xác nhận mật khẩu *</label>
+                                                    <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="Nhập lại mật khẩu" />
+                                                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-check-custom">
+                                    <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                                    <label class="form-check-label" for="agreeTerms">
+                                        Tôi đồng ý với <a href="#" class="terms-link">Điều khoản sử dụng</a> và <a href="#" class="terms-link">Chính sách bảo mật</a>
+                                    </label>
+                                </div>
+                                
+                                <div class="register-actions">
+                                    <button type="submit" class="btn btn-register">
+                                        <i class="fas fa-user-plus me-2"></i>
+                                        Tạo tài khoản
+                                    </button>
+                                </div>
+                                
+                                <div class="register-footer">
+                                    <p>Đã có tài khoản? <a href="@Url.Action("Login", "Accounts")" class="login-link">Đăng nhập ngay</a></p>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<style>
+    /* Register Section Styling */
+    .register-section {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        padding: 40px 0;
+        display: flex;
+        align-items: center;
+    }
+
+    .register-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        margin: 20px 0;
+    }
+
+    .register-header {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        color: white;
+        padding: 40px 30px;
+        text-align: center;
+    }
+
+    .register-logo .logo-img {
+        max-width: 120px;
+        height: auto;
+        margin-bottom: 20px;
+        border-radius: 50%;
+        border: 4px solid rgba(255, 255, 255, 0.2);
+        padding: 10px;
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .register-title {
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .register-subtitle {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        margin-bottom: 0;
+    }
+
+    .register-body {
+        padding: 40px 30px;
+    }
+
+    .register-form .form-group {
+        margin-bottom: 25px;
+    }
+
+    .input-group {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .input-icon {
+        width: 45px;
+        height: 45px;
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 18px;
+        flex-shrink: 0;
+        margin-top: 25px;
+        box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+    }
+
+    .input-field {
+        flex: 1;
+    }
+
+    .form-label {
+        display: block;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px 16px;
+        border: 2px solid #e1e5e9;
+        border-radius: 10px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        background-color: #f8f9fa;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #4facfe;
+        background-color: white;
+        box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+    }
+
+    .form-control::placeholder {
+        color: #adb5bd;
+        font-style: italic;
+    }
+
+    .text-danger {
+        color: #dc3545 !important;
+        font-size: 0.875rem;
+        margin-top: 5px;
+        display: block;
+    }
+
+    .form-check-custom {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 30px 0;
+        border: 1px solid #e9ecef;
+    }
+
+    .form-check-input {
+        margin-right: 10px;
+        transform: scale(1.2);
+    }
+
+    .form-check-label {
+        color: #495057;
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    .terms-link {
+        color: #4facfe;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .terms-link:hover {
+        color: #00f2fe;
+        text-decoration: underline;
+    }
+
+    .register-actions {
+        text-align: center;
+        margin: 30px 0;
+    }
+
+    .btn-register {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        color: white;
+        border: none;
+        padding: 15px 40px;
+        border-radius: 50px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 25px rgba(79, 172, 254, 0.3);
+        min-width: 200px;
+    }
+
+    .btn-register:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 35px rgba(79, 172, 254, 0.4);
+        color: white;
+    }
+
+    .btn-register:active {
+        transform: translateY(0);
+    }
+
+    .register-footer {
+        text-align: center;
+        padding-top: 20px;
+        border-top: 1px solid #e9ecef;
+    }
+
+    .register-footer p {
+        color: #6c757d;
+        margin-bottom: 0;
+    }
+
+    .login-link {
+        color: #4facfe;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .login-link:hover {
+        color: #00f2fe;
+        text-decoration: underline;
+    }
+
+    /* Responsive Design */
+    @@media (max-width: 768px) {
+        .register-section {
+            padding: 20px 0;
+        }
+
+        .register-header,
+        .register-body {
+            padding: 30px 20px;
+        }
+
+        .register-title {
+            font-size: 1.8rem;
+        }
+
+        .input-group {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .input-icon {
+            align-self: flex-start;
+            margin-top: 0;
+        }
+
+        .btn-register {
+            width: 100%;
+            max-width: 300px;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .register-card {
+            margin: 10px;
+            border-radius: 15px;
+        }
+
+        .register-title {
+            font-size: 1.5rem;
+        }
+
+        .register-subtitle {
+            font-size: 1rem;
+        }
+    }
+</style>

@@ -1,0 +1,29 @@
+﻿@model List<WebShop.Models.Product>
+
+@if (Model != null && Model.Any())
+{
+    <div class="list-group">
+        @foreach (var item in Model)
+        {
+            <a href="/@(item.Alias)-@(item.ProductID).html" class="list-group-item list-group-item-action product-search-item" style="padding:12px 10px; display:flex; align-items:center; border:1px solid #f0f0f0; border-radius:8px; margin-bottom:10px;">
+                <img src="~/images/products/@item.Thumb" alt="@item.ProductName" style="width:70px; height:70px; object-fit:cover; border-radius:8px; margin-right:16px;">
+                <div style="flex:1;">
+                    <div style="font-weight:600; color:#222;">@item.ProductName</div>
+                    <div style="color:#00BFFF; font-weight:bold;">@item.Price?.ToString("#,##0") VNĐ</div>
+                </div>
+            </a>
+        }
+    </div>
+}
+else
+{
+    <p>Không tìm thấy sản phẩm phù hợp.</p>
+}
+<style>
+    .product-search-item:hover {
+        background: #e6f7ff;
+        box-shadow: 0 2px 8px #b3e0ff;
+        text-decoration: none;
+        transition: all 0.2s;
+    }
+</style>

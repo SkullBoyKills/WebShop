@@ -1,0 +1,433 @@
+﻿@model WebShop.Models.Customer
+
+@{
+    ViewData["Title"] = "Tài khoản";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    List<Order> DanhSachDonHang = ViewBag.DonHang;
+    WebShop.ModelViews.ChangePasswordViewModel changePassword = new WebShop.ModelViews.ChangePasswordViewModel();
+}
+
+<!-- Modern Dashboard Layout -->
+<div class="dashboard-container">
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-3 col-md-4">
+                <div class="dashboard-sidebar">
+                    <div class="user-info">
+                        <div class="user-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <h5 class="user-name">@Model.FullName</h5>
+                        <p class="user-email">@Model.Email</p>
+                    </div>
+                    
+                    <nav class="sidebar-nav">
+                        <ul class="nav flex-column" id="account-tab" role="tablist">
+                            <li class="nav-item">
+                                <a href="#dashboard" class="nav-link active" data-bs-toggle="tab">
+                                    <i class="fas fa-user"></i>
+                                    <span>Thông tin cá nhân</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#orders" class="nav-link" data-bs-toggle="tab">
+                                    <i class="fas fa-shopping-bag"></i>
+                                    <span>Đơn hàng của tôi</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#change-password" class="nav-link" data-bs-toggle="tab">
+                                    <i class="fas fa-key"></i>
+                                    <span>Đổi mật khẩu</span>
+                                </a>
+                            </li>
+                        </ul>
+                        
+                        <div class="sidebar-footer">
+                            <a href="/dang-xuat.html" class="btn btn-logout">
+                                <i class="fas fa-sign-out-alt me-2"></i>
+                                Đăng xuất
+                            </a>
+                        </div>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-lg-9 col-md-8">
+                <div class="dashboard-content">
+                    <div class="tab-content" id="account-tab-content">
+                        <!-- Dashboard Tab -->
+                        <div class="tab-pane fade show active" id="dashboard" role="tabpanel">
+                            <div class="content-header">
+                                <h3 class="content-title">Thông tin cá nhân</h3>
+                                <p class="content-subtitle">Quản lý thông tin hồ sơ của bạn</p>
+                            </div>
+                            
+                            <div class="info-cards">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="info-card">
+                                            <div class="info-icon">
+                                                <i class="fas fa-user"></i>
+                                            </div>
+                                            <div class="info-content">
+                                                <h6>Họ và tên</h6>
+                                                <p>@Model.FullName</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <div class="info-card">
+                                            <div class="info-icon">
+                                                <i class="fas fa-envelope"></i>
+                                            </div>
+                                            <div class="info-content">
+                                                <h6>Email</h6>
+                                                <p>@Model.Email</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <div class="info-card">
+                                            <div class="info-icon">
+                                                <i class="fas fa-phone"></i>
+                                            </div>
+                                            <div class="info-content">
+                                                <h6>Số điện thoại</h6>
+                                                <p>@Model.Phone</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <div class="info-card">
+                                            <div class="info-icon">
+                                                <i class="fas fa-map-marker-alt"></i>
+                                            </div>
+                                            <div class="info-content">
+                                                <h6>Địa chỉ</h6>
+                                                <p>@Model.Address</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Orders Tab -->
+                        <div class="tab-pane fade" id="orders" role="tabpanel">
+                            <div class="content-header">
+                                <h3 class="content-title">Đơn hàng của tôi</h3>
+                                <p class="content-subtitle">Theo dõi trạng thái đơn hàng</p>
+                            </div>
+                            
+                            <div class="orders-content">
+                                @await Html.PartialAsync("_DonhangPartialView", DanhSachDonHang)
+                            </div>
+                        </div>
+
+                        <!-- Change Password Tab -->
+                        <div class="tab-pane fade" id="change-password" role="tabpanel">
+                            <div class="content-header">
+                                <h3 class="content-title">Đổi mật khẩu</h3>
+                                <p class="content-subtitle">Cập nhật mật khẩu để bảo mật tài khoản</p>
+                            </div>
+                            
+                            <div class="password-content">
+                                @await Html.PartialAsync("_ChangePasswordPartialView", changePassword)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+            <div class="tab-pane fade" id="change-password" role="tabpanel">
+                <h4>Thay đổi mật khẩu</h4>
+                <hr />
+                @await Html.PartialAsync("_ChangePasswordPartialView", changePassword)
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ✅ SCRIPT TAB -->
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Thêm active class khi click tab sidebar
+            $('.account-sidebar a').on('click', function () {
+                $('.account-sidebar a').removeClass('active');
+                $(this).addClass('active');
+            });
+
+            // Ajax xem đơn hàng
+            $(".xemdonhang").click(function () {
+                var madonhang = $(this).attr("data-madonhang");
+                $.ajax({
+                    url: '/DonHang/Details',
+                    dataType: "json",
+                    type: "POST",
+                    data: { id: madonhang },
+                    async: true,
+                    success: function (results) {
+                        $("#record_table").html("");
+                        $("#record_table").html(results);
+                    },
+                    error: function (xhr) {
+                        alert('error');
+                    }
+                });
+            });
+        });
+    </script>
+}
+
+<style>
+/* Dashboard Container */
+.dashboard-container {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    padding: 40px 0;
+}
+
+/* Sidebar Styling */
+.dashboard-sidebar {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.user-info {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.user-avatar {
+    margin-bottom: 15px;
+}
+
+.user-avatar i {
+    font-size: 4rem;
+    opacity: 0.9;
+}
+
+.user-name {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.user-email {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin-bottom: 0;
+}
+
+.sidebar-nav {
+    padding: 20px 0;
+}
+
+.sidebar-nav .nav-link {
+    display: flex;
+    align-items: center;
+    padding: 15px 25px;
+    color: #6c757d;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: none;
+    background: none;
+}
+
+.sidebar-nav .nav-link:hover,
+.sidebar-nav .nav-link.active {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    transform: translateX(5px);
+}
+
+.sidebar-nav .nav-link i {
+    font-size: 1.1rem;
+    margin-right: 12px;
+    width: 20px;
+}
+
+.sidebar-footer {
+    padding: 20px 25px;
+    border-top: 1px solid #e9ecef;
+}
+
+.btn-logout {
+    width: 100%;
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-logout:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 107, 107, 0.3);
+    color: white;
+    text-decoration: none;
+}
+
+/* Content Styling */
+.dashboard-content {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 0;
+    overflow: hidden;
+}
+
+.content-header {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    padding: 30px 40px;
+    margin: 0;
+}
+
+.content-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.content-subtitle {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-bottom: 0;
+}
+
+/* Info Cards */
+.info-cards {
+    padding: 40px;
+}
+
+.info-card {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+    border: 1px solid #e9ecef;
+}
+
+.info-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    border-color: #4facfe;
+}
+
+.info-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20px;
+    flex-shrink: 0;
+}
+
+.info-icon i {
+    font-size: 1.5rem;
+    color: white;
+}
+
+.info-content h6 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #6c757d;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.info-content p {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0;
+}
+
+/* Orders and Password Content */
+.orders-content,
+.password-content {
+    padding: 40px;
+}
+
+/* Tab Animation */
+.tab-pane {
+    animation: fadeInUp 0.5s ease;
+}
+
+@@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@@media (max-width: 768px) {
+    .dashboard-container {
+        padding: 20px 0;
+    }
+    
+    .content-header,
+    .info-cards,
+    .orders-content,
+    .password-content {
+        padding: 20px;
+    }
+    
+    .info-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .info-icon {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+    
+    .sidebar-nav .nav-link {
+        padding: 12px 20px;
+    }
+}
+
+@@media (max-width: 576px) {
+    .content-title {
+        font-size: 1.5rem;
+    }
+    
+    .info-card {
+        padding: 20px;
+    }
+}
+</style>

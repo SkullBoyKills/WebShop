@@ -1,0 +1,78 @@
+@{
+    ViewData["Title"] = "Debug Product Insert";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>🐛 Debug Product Insert</h4>
+                </div>
+                <div class="card-body">
+                    @if(!string.IsNullOrEmpty(ViewBag.Message))
+                    {
+                        <div class="alert alert-info">
+                            <strong>@ViewBag.Message</strong>
+                        </div>
+                    }
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>1. Test Insert</h5>
+                            <form method="post" action="/Admin/AdminProducts/debug-product-insert">
+                                <input type="hidden" name="confirm" value="true">
+                                <button type="submit" class="btn btn-primary">🧪 Test Insert Product</button>
+                            </form>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>2. Check Database</h5>
+                            <a href="/Admin/AdminProducts" class="btn btn-info" target="_blank">View Products List</a>
+                        </div>
+                    </div>
+
+                    @if(ViewBag.Steps != null)
+                    {
+                        <hr class="my-4">
+                        <h5>📊 Debug Steps</h5>
+                        <div class="card">
+                            <div class="card-body">
+                                <ul class="list-group list-group-flush">
+                                    @foreach(string step in ViewBag.Steps)
+                                    {
+                                        <li class="list-group-item">@step</li>
+                                    }
+                                </ul>
+                            </div>
+                        </div>
+                    }
+
+                    @if(ViewBag.TestProduct != null)
+                    {
+                        <hr class="my-4">
+                        <h5>📦 Test Product Object</h5>
+                        <div class="card">
+                            <div class="card-body">
+                                <pre>@Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.TestProduct, Newtonsoft.Json.Formatting.Indented))</pre>
+                            </div>
+                        </div>
+                    }
+
+                    @if(ViewBag.SavedProduct != null)
+                    {
+                        <hr class="my-4">
+                        <h5>✅ Saved Product</h5>
+                        <div class="alert alert-success">
+                            <h6>Product ID: @ViewBag.SavedProduct.ProductID</h6>
+                            <p>Name: @ViewBag.SavedProduct.ProductName</p>
+                            <p>Category ID: @ViewBag.SavedProduct.CatID</p>
+                            <p>Price: @ViewBag.SavedProduct.Price</p>
+                            <p>Created: @ViewBag.SavedProduct.DateCreated</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

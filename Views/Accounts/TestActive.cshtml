@@ -1,0 +1,96 @@
+@{
+    ViewData["Title"] = "Test Active Account";
+    Layout = "_Layout";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Test Active Account Debug</h4>
+                </div>
+                <div class="card-body">
+                    <h5>1. Thử đăng ký account test</h5>
+                    <form method="post" action="/Accounts/test-register">
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" name="FullName" value="Test User @DateTime.Now.ToString("HHmmss")" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" name="Email" value="test@DateTime.Now.ToString("HHmmss").com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Phone</label>
+                            <input type="text" class="form-control" name="Phone" value="0987@DateTime.Now.ToString("HHmmss")" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" name="Password" value="123456" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Đăng ký Test</button>
+                    </form>
+
+                    <hr class="my-4">
+
+                    <h5>2. Test đăng nhập</h5>
+                    <form method="post" action="/Accounts/test-login">
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" name="Email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" name="Password" value="123456">
+                        </div>
+                        <button type="submit" class="btn btn-success">Test Đăng Nhập</button>
+                    </form>
+
+                    <hr class="my-4">
+
+                    <h5>3. Check Active Status</h5>
+                    <a href="/Accounts/check-active" class="btn btn-info">Xem Active Status</a>
+                    
+                    <hr class="my-4">
+
+                    <h5>4. Check Database Raw</h5>
+                    <a href="/Accounts/test-database" class="btn btn-warning">Xem Database Raw</a>
+                </div>
+            </div>
+            
+            @if(ViewBag.Steps != null)
+            {
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h5>📊 Kết quả Test</h5>
+                    </div>
+                    <div class="card-body">
+                        @if(!string.IsNullOrEmpty(ViewBag.Message))
+                        {
+                            <div class="alert alert-info">
+                                <strong>@ViewBag.Message</strong>
+                            </div>
+                        }
+                        
+                        <h6>Chi tiết:</h6>
+                        <ul class="list-group">
+                            @foreach(string step in ViewBag.Steps)
+                            {
+                                <li class="list-group-item">@step</li>
+                            }
+                        </ul>
+                        
+                        @if(ViewBag.Customer != null)
+                        {
+                            <div class="mt-3">
+                                <h6>Thông tin Customer:</h6>
+                                <pre>@Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.Customer, Newtonsoft.Json.Formatting.Indented))</pre>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

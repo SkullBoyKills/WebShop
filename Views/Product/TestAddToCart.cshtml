@@ -1,0 +1,104 @@
+@model WebShop.Models.Product
+@{
+    ViewData["Title"] = "Test Add to Cart";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="product-card">
+                <img src="~/images/products/@(Model?.Thumb ?? "no-image.png")" alt="@(Model?.ProductName ?? "Product")" class="img-fluid" />
+                <h3>@(Model?.ProductName ?? "Test Product")</h3>
+                <p>Giá: @(Model?.Price?.ToString("#,##0") ?? "0") VNĐ</p>
+                <p>@(Model?.Description ?? "Mô tả sản phẩm")</p>
+                
+                <div class="product-actions">
+                    <div class="quantity-input">
+                        <label for="quantity">Số lượng:</label>
+                        <input type="number" id="quantity" value="1" min="1" max="10" />
+                    </div>
+                    <br />
+                    <button class="btn btn-primary add-to-cart-btn" data-product-id="@(Model?.ProductID ?? 1)" data-amount="1">
+                        Thêm vào giỏ hàng
+                    </button>
+                    <button class="btn btn-success" onclick="addToCartWithQuantity()">
+                        Thêm với số lượng tùy chọn
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="cart-preview">
+                <h4>Giỏ hàng của bạn</h4>
+                <div id="cart-content">
+                    @await Component.InvokeAsync("HeaderCart")
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function addToCartWithQuantity() {
+            var quantity = parseInt($('#quantity').val());
+            var productId = @(Model?.ProductID ?? 1);
+            
+            addToCart(productId, quantity)
+                .done(function(response) {
+                    if (response.success) {
+                        updateCartDisplay();
+                        // Reload cart content
+                        $("#cart-content").load("/AjaxContent/HeaderCart");
+                        alert('Đã thêm ' + quantity + ' sản phẩm vào giỏ hàng!');
+                    } else {
+                        alert(response.message || 'Có lỗi xảy ra!');
+                    }
+                })
+                .fail(function(xhr) {
+                    console.error('Error:', xhr);
+                    alert('Có lỗi xảy ra khi thêm sản phẩm vào giỏ hàng!');
+                });
+        }
+
+        // Update cart display when page loads
+        $(document).ready(function() {
+            updateCartDisplay();
+        });
+    </script>
+}
+
+<style>
+    .product-card {
+        border: 1px solid #ddd;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+    
+    .product-actions {
+        margin-top: 15px;
+    }
+    
+    .quantity-input {
+        margin-bottom: 10px;
+    }
+    
+    .quantity-input input {
+        width: 80px;
+        padding: 5px;
+        margin-left: 10px;
+    }
+    
+    .cart-preview {
+        border: 1px solid #ddd;
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f9f9f9;
+    }
+    
+    .btn {
+        margin-right: 10px;
+        margin-bottom: 10px;
+    }
+</style>

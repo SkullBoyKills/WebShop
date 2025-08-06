@@ -1,0 +1,66 @@
+@{
+    ViewData["Title"] = "Test Database";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2>Kiểm tra Database</h2>
+    
+    <div class="alert alert-info">
+        <h5>Thông tin kết nối:</h5>
+        <p><strong>Trạng thái:</strong> @ViewBag.ConnectionTest</p>
+        @if (ViewBag.DatabaseName != null)
+        {
+            <p><strong>Database:</strong> @ViewBag.DatabaseName</p>
+        }
+        <p><strong>Tổng số khách hàng:</strong> @ViewBag.Count</p>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-12">
+            <h4>Danh sách Customers trong Database:</h4>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Tên</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Active</th>
+                            <th>Ngày tạo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (ViewBag.Customers != null && ((List<WebShop.Models.Customer>)ViewBag.Customers).Count > 0)
+                        {
+                            @foreach (var customer in (List<WebShop.Models.Customer>)ViewBag.Customers)
+                            {
+                                <tr>
+                                    <td>@customer.CustomerId</td>
+                                    <td>@customer.FullName</td>
+                                    <td>@customer.Email</td>
+                                    <td>@customer.Phone</td>
+                                    <td>@(customer.Active == true ? "✅" : "❌")</td>
+                                    <td>@customer.CreateDate?.ToString("dd/MM/yyyy HH:mm")</td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center text-muted">Không có dữ liệu khách hàng</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div class="mt-4">
+        <a href="/dang-ky.html" class="btn btn-success">Đi tới trang đăng ký</a>
+        <a href="/dang-nhap.html" class="btn btn-primary">Đi tới trang đăng nhập</a>
+        <button onclick="location.reload()" class="btn btn-secondary">Refresh</button>
+    </div>
+</div>

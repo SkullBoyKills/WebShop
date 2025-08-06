@@ -1,0 +1,116 @@
+@{
+    ViewData["Title"] = "Test Create Product";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>🧪 Test Thêm Sản Phẩm</h4>
+                </div>
+                <div class="card-body">
+                    @if(!string.IsNullOrEmpty(ViewBag.Message))
+                    {
+                        <div class="alert alert-info">
+                            <strong>@ViewBag.Message</strong>
+                        </div>
+                    }
+
+                    <h5>1. Test Form Thêm Sản Phẩm</h5>
+                    <form method="post" action="/Admin/AdminProducts/test-create">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Tên sản phẩm</label>
+                                    <input type="text" class="form-control" name="ProductName" value="Test Product @DateTime.Now.ToString("HHmmss")" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Mô tả ngắn</label>
+                                    <input type="text" class="form-control" name="ShortDesc" value="Test description">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label>Giá</label>
+                                    <input type="number" class="form-control" name="Price" value="100000" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label>Danh mục</label>
+                                    <select class="form-control" name="CatID" required>
+                                        @if(ViewBag.Categories != null)
+                                        {
+                                            @foreach(var cat in ViewBag.Categories)
+                                            {
+                                                <option value="@cat.CatID">@cat.CatName</option>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <option value="1">Áo</option>
+                                            <option value="2">Quần</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label>Số lượng</label>
+                                    <input type="number" class="form-control" name="UnitsInStock" value="100" required>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Test Thêm Sản Phẩm</button>
+                    </form>
+
+                    <hr class="my-4">
+
+                    <h5>2. Kiểm tra Form Create Gốc</h5>
+                    <a href="/Admin/AdminProducts/Create" class="btn btn-info" target="_blank">Mở Form Create Gốc</a>
+                    
+                    <hr class="my-4">
+
+                    <h5>3. Kiểm tra Danh sách Sản phẩm</h5>
+                    <a href="/Admin/AdminProducts" class="btn btn-warning" target="_blank">Xem Danh sách Products</a>
+
+                    @if(ViewBag.Steps != null)
+                    {
+                        <hr class="my-4">
+                        <h5>📊 Chi tiết Debug</h5>
+                        <ul class="list-group">
+                            @foreach(string step in ViewBag.Steps)
+                            {
+                                <li class="list-group-item">@step</li>
+                            }
+                        </ul>
+                    }
+
+                    @if(ViewBag.Product != null)
+                    {
+                        <hr class="my-4">
+                        <h5>📦 Sản phẩm vừa tạo</h5>
+                        <div class="alert alert-success">
+                            <pre>@Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.Product, Newtonsoft.Json.Formatting.Indented))</pre>
+                        </div>
+                    }
+
+                    @if(!string.IsNullOrEmpty(ViewBag.InnerException))
+                    {
+                        <hr class="my-4">
+                        <h5>🐛 Inner Exception</h5>
+                        <div class="alert alert-danger">
+                            <pre>@ViewBag.InnerException</pre>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

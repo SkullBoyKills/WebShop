@@ -1,0 +1,138 @@
+@{
+    ViewData["Title"] = "Check Active Status";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2>Kiểm tra Active Status của Customers</h2>
+    
+    @if (ViewBag.Message != null)
+    {
+        <div class="alert @(ViewBag.Message.Contains("✅") ? "alert-success" : "alert-danger")">
+            <p>@ViewBag.Message</p>
+        </div>
+    }
+    
+    @if (ViewBag.TotalCustomers != null)
+    {
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card text-white bg-primary">
+                    <div class="card-header">
+                        <h5 class="card-title">Tổng Customers</h5>
+                    </div>
+                    <div class="card-body">
+                        <h3>@ViewBag.TotalCustomers</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-white bg-success">
+                    <div class="card-header">
+                        <h5 class="card-title">Active</h5>
+                    </div>
+                    <div class="card-body">
+                        <h3>@ViewBag.ActiveCustomers</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-white bg-danger">
+                    <div class="card-header">
+                        <h5 class="card-title">Inactive</h5>
+                    </div>
+                    <div class="card-body">
+                        <h3>@ViewBag.InactiveCustomers</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    
+    <div class="card">
+        <div class="card-header">
+            <h5>20 Customers mới nhất và Active Status</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Tên</th>
+                            <th>Email</th>
+                            <th>Active</th>
+                            <th>Ngày tạo</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (ViewBag.Customers != null && ((List<object>)ViewBag.Customers).Count > 0)
+                        {
+                            @foreach (var customer in (IEnumerable<dynamic>)ViewBag.Customers)
+                            {
+                                <tr class="@(customer.Active ? "table-light" : "table-warning")">
+                                    <td>@customer.CustomerId</td>
+                                    <td>@customer.FullName</td>
+                                    <td>@customer.Email</td>
+                                    <td>
+                                        <span class="badge @(customer.Active ? "badge-success" : "badge-danger")">
+                                            @(customer.Active ? "✅ Active" : "❌ Inactive")
+                                        </span>
+                                    </td>
+                                    <td>@((DateTime?)customer.CreateDate)?.ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td>
+                                        @if (customer.Active)
+                                        {
+                                            <span class="text-success">Có thể đăng nhập</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-danger">Không thể đăng nhập</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center text-muted">Không có dữ liệu</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div class="mt-4">
+        <a href="/check-active" class="btn btn-info btn-lg">🔄 Refresh</a>
+        <a href="/dang-ky.html" class="btn btn-success">✍️ Đăng ký mới</a>
+        <a href="/dang-nhap.html" class="btn btn-primary">🔑 Đăng nhập</a>
+        <a href="/test-database" class="btn btn-secondary">📊 Database</a>
+    </div>
+    
+    <hr class="my-4">
+    
+    <div class="row">
+        <div class="col-md-6">
+            <h4>Lý do tài khoản Inactive:</h4>
+            <ul>
+                <li>Admin vô hiệu hóa tài khoản</li>
+                <li>Vi phạm điều khoản sử dụng</li>
+                <li>Tài khoản spam/fake</li>
+                <li>Yêu cầu từ khách hàng</li>
+            </ul>
+        </div>
+        <div class="col-md-6">
+            <h4>Cách khắc phục:</h4>
+            <ul>
+                <li>Kiểm tra Active = true khi đăng ký</li>
+                <li>Đảm bảo logic đăng nhập xử lý đúng</li>
+                <li>Thông báo rõ ràng khi tài khoản bị khóa</li>
+                <li>Cung cấp cách liên hệ admin</li>
+            </ul>
+        </div>
+    </div>
+</div>

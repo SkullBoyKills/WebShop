@@ -1,0 +1,85 @@
+﻿body {
+    background: #f3f6fd;
+}
+
+.account-wrapper {
+    display: flex;
+    min-height: 80vh;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.account-sidebar {
+    background: linear-gradient(135deg, #0d6efd, #4e9dfc);
+    color: #fff;
+    width: 250px;
+    padding: 40px 20px;
+}
+
+    .account-sidebar h4 {
+        margin-bottom: 30px;
+        font-weight: 600;
+    }
+
+    .account-sidebar ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .account-sidebar li {
+        margin-bottom: 20px;
+    }
+
+    .account-sidebar a {
+        color: #fff;
+        text-decoration: none;
+        display: block;
+        padding: 10px 15px;
+        border-radius: 6px;
+        transition: all 0.3s;
+    }
+
+        .account-sidebar a.active, .account-sidebar a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+.account-content {
+    flex: 1;
+    background: #fff;
+    padding: 40px;
+}
+
+    .account-content h4 {
+        font-weight: 600;
+    }
+
+.btn-logout {
+    display: inline-block;
+    margin-top: 30px;
+    background: #dc3545;
+    border: none;
+    padding: 10px 20px;
+    color: #fff;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+    .btn-logout:hover {
+        background: #b02a37;
+    }
+
+.tab-pane {
+    animation: fadeEffect 0.5s;
+}
+
+@keyframes fadeEffect {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}

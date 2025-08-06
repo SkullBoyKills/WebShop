@@ -1,0 +1,45 @@
+@{
+    ViewData["Title"] = "Test Login";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2>Test Login với dữ liệu thực</h2>
+    
+    <div class="alert alert-info">
+        <h5>Hướng dẫn test:</h5>
+        <p>Dựa vào dữ liệu SQL, hãy thử đăng nhập với một trong các email sau:</p>
+        <ul>
+            <li><strong>phamducchai2910@gmail.com</strong></li>
+            <li>Hoặc email khác trong database</li>
+        </ul>
+        <p><em>Lưu ý: Mật khẩu được mã hóa MD5 nên bạn cần biết mật khẩu gốc</em></p>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <h4>Form đăng nhập nhanh:</h4>
+            <form method="post" action="/dang-nhap.html">
+                <div class="form-group mb-3">
+                    <label>Email:</label>
+                    <input type="email" name="UserName" class="form-control" value="phamducchai2910@gmail.com" placeholder="Email">
+                </div>
+                <div class="form-group mb-3">
+                    <label>Mật khẩu:</label>
+                    <input type="password" name="Password" class="form-control" placeholder="Mật khẩu">
+                </div>
+                <button type="submit" class="btn btn-primary">Đăng nhập</button>
+            </form>
+        </div>
+        <div class="col-md-6">
+            <h4>Tạo tài khoản mới:</h4>
+            <p>Hoặc tạo tài khoản mới để test:</p>
+            <a href="/dang-ky.html" class="btn btn-success btn-lg">Đăng ký tài khoản mới</a>
+        </div>
+    </div>
+    
+    <div class="mt-4">
+        <a href="/test-database" class="btn btn-info">Kiểm tra Database</a>
+        <a href="/dang-nhap.html" class="btn btn-primary">Trang đăng nhập chính</a>
+    </div>
+</div>

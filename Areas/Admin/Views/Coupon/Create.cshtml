@@ -1,0 +1,146 @@
+@model WebShop.Models.Coupon
+@{
+    ViewData["Title"] = "Thêm mã giảm giá";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title">@ViewData["Title"]</h4>
+                </div>
+                <div class="card-body">
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="alert alert-danger">
+                            <ul class="mb-0">
+                                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                                {
+                                    <li>@error.ErrorMessage</li>
+                                }
+                            </ul>
+                        </div>
+                    }
+
+                    <form asp-action="Create" method="post">
+                        <div class="form-group mb-3">
+                            <label asp-for="Code" class="form-label">Mã giảm giá <span class="text-danger">*</span></label>
+                            <input asp-for="Code" class="form-control" placeholder="VD: SUMMER2025" required />
+                            <span asp-validation-for="Code" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Description" class="form-label">Mô tả</label>
+                            <textarea asp-for="Description" class="form-control" rows="3" placeholder="Mô tả về mã giảm giá này..."></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="DiscountPercent" class="form-label">Phần trăm giảm giá (%)</label>
+                                    <input asp-for="DiscountPercent" type="number" min="0" max="100" class="form-control" value="0" />
+                                    <span asp-validation-for="DiscountPercent" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="DiscountAmount" class="form-label">Số tiền giảm cố định (VNĐ)</label>
+                                    <input asp-for="DiscountAmount" type="number" min="0" step="1000" class="form-control" placeholder="0" />
+                                    <span asp-validation-for="DiscountAmount" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="StartDate" class="form-label">Ngày bắt đầu <span class="text-danger">*</span></label>
+                                    <input asp-for="StartDate" type="datetime-local" class="form-control" required />
+                                    <span asp-validation-for="StartDate" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="EndDate" class="form-label">Ngày kết thúc <span class="text-danger">*</span></label>
+                                    <input asp-for="EndDate" type="datetime-local" class="form-control" required />
+                                    <span asp-validation-for="EndDate" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="UsageLimit" class="form-label">Giới hạn sử dụng <span class="text-danger">*</span></label>
+                            <input asp-for="UsageLimit" type="number" min="1" class="form-control" value="100" required />
+                            <span asp-validation-for="UsageLimit" class="text-danger"></span>
+                            <small class="form-text text-muted">Số lần tối đa mã này có thể được sử dụng</small>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <div class="form-check">
+                                <input asp-for="IsActive" type="checkbox" class="form-check-input" checked />
+                                <label asp-for="IsActive" class="form-check-label">Kích hoạt ngay</label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-save"></i> Lưu mã giảm giá
+                            </button>
+                            <a asp-action="Index" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Quay lại
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title">Hướng dẫn</h5>
+                </div>
+                <div class="card-body">
+                    <h6>Quy tắc tạo mã:</h6>
+                    <ul class="small">
+                        <li>Mã phải duy nhất, không trùng lặp</li>
+                        <li>Nên sử dụng chữ hoa và số</li>
+                        <li>Tối đa 50 ký tự</li>
+                    </ul>
+                    
+                    <h6>Loại giảm giá:</h6>
+                    <ul class="small">
+                        <li><strong>Phần trăm:</strong> Giảm theo % (0-100%)</li>
+                        <li><strong>Số tiền cố định:</strong> Giảm số tiền nhất định</li>
+                    </ul>
+                    
+                    <div class="alert alert-info small">
+                        <strong>Lưu ý:</strong> Nếu cả hai loại đều có giá trị, hệ thống sẽ ưu tiên phần trăm.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Set minimum date to today
+        const today = new Date().toISOString().slice(0, 16);
+        document.getElementById('StartDate').min = today;
+        document.getElementById('EndDate').min = today;
+        
+        // Auto-update end date when start date changes
+        document.getElementById('StartDate').addEventListener('change', function() {
+            const startDate = new Date(this.value);
+            const endDateInput = document.getElementById('EndDate');
+            const minEndDate = new Date(startDate.getTime() + 24 * 60 * 60 * 1000); // +1 day
+            endDateInput.min = minEndDate.toISOString().slice(0, 16);
+            
+            if (new Date(endDateInput.value) <= startDate) {
+                endDateInput.value = minEndDate.toISOString().slice(0, 16);
+            }
+        });
+    </script>
+}

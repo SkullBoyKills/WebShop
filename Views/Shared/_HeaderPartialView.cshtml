@@ -1,0 +1,113 @@
+﻿<!-- Offcanvas Menu Begin -->
+<div class="offcanvas-menu-overlay"></div>
+<div class="offcanvas-menu-wrapper">
+    <div class="offcanvas__option">
+        <div class="offcanvas__links">
+            <a href="#">Sign in</a>
+            <a href="#">FAQs</a>
+        </div>
+        <div class="offcanvas__top__hover">
+            <span>Usd <i class="arrow_carrot-down"></i></span>
+            <ul>
+                <li>USD</li>
+                <li>EUR</li>
+                <li>VND</li>
+            </ul>
+        </div>
+    </div>
+    <div class="offcanvas__nav__option">
+        <a href="/cart.html"><img src="~/assets/img/icon/cart.png" /> <span>@await Component.InvokeAsync("NumberCart")</span></a>
+        <div class="price">$0.00</div>
+    </div>
+    <div id="mobile-menu-wrap"></div>
+    <div class="offcanvas__text">
+        <p>Free shipping, 30-day return or refund guarantee.</p>
+    </div>
+</div>
+<!-- Offcanvas Menu End -->
+<!-- Header Section Begin -->
+<header class="header">
+    <div class="header__top" style="background-color:#87CEFA">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 col-md-7">
+                    <div class="header__top__left">
+                        <p>Miễn phí vận chuyển, bảo đảm đổi trả hoặc hoàn tiền trong 30 ngày.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-5">
+                    <div class="header__top__right">
+                        @using Microsoft.AspNetCore.Http
+
+                        @{
+                            var isAuthenticated = User.Identity.IsAuthenticated;
+                            var userName = User.Identity.Name ?? "Khách";
+                        }
+
+                        <div class="header__top__links">
+                            @if (isAuthenticated)
+                            {
+                                <span style="color:white;">👋 Xin chào, <strong>@userName</strong>!</span>
+                                <a href="/tai-khoan-cua-toi.html">Tài khoản</a>
+                                <a href="/dang-xuat.html">Đăng xuất</a>
+                            }
+                            else
+                            {
+                                <a href="/dang-nhap.html?returnUrl=/checkout.html">Đăng nhập</a>
+                                <a href="/dang-ky.html">Đăng ký</a>
+                            }
+                        </div>
+                        <div class="header__top__hover">
+                            <ul class="text-lg-left">
+                                <li>H2Caffee - Phố Xốm</li>
+                                <li>H2Fashion - TP. HCM</li>
+                                <li>H2Fashion - Đà Nẵng</li>
+                                <li>H2PetShop - Nguyễn Trãi</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-md-3">
+                <div class="header__logo">
+                    <a href="/"><img src=~/assets/images/logo/logoadmin.png style="width: 130px; height: auto;margin-top: -30px;" /></a>
+                </div>
+            </div>  
+            <div class="col-lg-6 col-md-6">
+                <nav class="header__menu mobile-menu mt-4">
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/shop.html">Shop</a></li>
+                        <li>
+                            <a href="#">Pages</a>
+                            <ul class="dropdown">
+                                <li><a href="/Home/About">About Us</a></li>
+                                <li><a href="/Product">Shop Details</a></li>
+                                <li><a href="/cart.html">Shopping Cart</a></li>
+                                <li><a href="/Coupon">Mã giảm giá</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="/Blog">Blog</a></li>
+                        <li><a href="/Home/Contact">Contacts</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="col-lg-3 col-md-3 mt-4">
+                <div class="header__nav__option">
+                    <a href="/cart.html"><img src="~/assets/img/icon/cart.png" /> <span id="numberCart">@await Component.InvokeAsync("NumberCart")</span></a>
+                    <div class="price">$0.00</div>
+                </div>
+                <!-- Mini Cart Dropdown -->
+                <div id="miniCart" class="mini-cart-dropdown" style="display:none;">
+                    @await Component.InvokeAsync("HeaderCart")
+                </div>
+            </div>
+        </div>
+        <div class="canvas__open"><i class="fa fa-bars"></i></div>
+    </div>
+</header>
+<!-- Header Section End -->

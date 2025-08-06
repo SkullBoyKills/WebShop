@@ -1,0 +1,371 @@
+@using WebShop.Areas.Admin.Models
+@model DashBoardViewModel
+@{
+    ViewData["Title"] = "Dashboard - Quản trị H2Fashion";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+@section Styles {
+    <link href="~/Adminassets/css/dashboard-modern.css" rel="stylesheet">
+}
+
+<div class="dashboard-container">
+    <div class="container-fluid px-4">
+        
+        <!-- Welcome Section -->
+        <div class="welcome-section animate-fade-in">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1><i class="fas fa-tachometer-alt me-3"></i>Dashboard H2Fashion</h1>
+                    <p>Chào mừng bạn đến với trang quản trị. Theo dõi hoạt động kinh doanh và quản lý cửa hàng của bạn.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <!-- Digital Clock Widget -->
+                    <div class="clock-widget">
+                        <div class="digital-clock">
+                            <span class="current-time">00:00:00</span>
+                            <span class="current-date">Thứ hai, 01 tháng 01, 2024</span>
+                        </div>
+                        <div class="weather-info">
+                            <i class="fas fa-cloud-sun"></i>
+                            <span>31°C - Hồ Chí Minh </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card primary animate-slide-in" style="animation-delay: 0.1s">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-number">@Model.tongdh</div>
+                        <div class="stat-label">Tổng đơn hàng</div>
+                    </div>
+                    <div class="stat-icon primary">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                </div>
+                <div class="progress-modern">
+                    <div class="progress-bar-modern" style="width: 85%; background: linear-gradient(90deg, #4f46e5, #6366f1);"></div>
+                </div>
+                <div class="stat-change positive">
+                    <i class="fas fa-arrow-up"></i> +8.2% so với tháng trước
+                </div>
+            </div>
+
+            <div class="stat-card warning animate-slide-in" style="animation-delay: 0.2s">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-number">@Model.tongdhchuaduyet</div>
+                        <div class="stat-label">Đơn hàng chờ duyệt</div>
+                    </div>
+                    <div class="stat-icon warning">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                </div>
+                <div class="progress-modern">
+                    <div class="progress-bar-modern" style="width: 60%; background: linear-gradient(90deg, #f59e0b, #fbbf24);"></div>
+                </div>
+                <div class="stat-change positive">
+                    <i class="fas fa-arrow-up"></i> +3.1% từ hôm qua
+                </div>
+            </div>
+
+            <div class="stat-card success animate-slide-in" style="animation-delay: 0.3s">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-number">@Model.tongnguoidung</div>
+                        <div class="stat-label">Khách hàng</div>
+                    </div>
+                    <div class="stat-icon success">
+                        <i class="fas fa-users"></i>
+                    </div>
+                </div>
+                <div class="progress-modern">
+                    <div class="progress-bar-modern" style="width: 72%; background: linear-gradient(90deg, #10b981, #34d399);"></div>
+                </div>
+                <div class="stat-change positive">
+                    <i class="fas fa-arrow-up"></i> +12.5% so với tháng trước
+                </div>
+            </div>
+
+            <div class="stat-card danger animate-slide-in" style="animation-delay: 0.4s">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-number">@Model.tongsp</div>
+                        <div class="stat-label">Sản phẩm</div>
+                    </div>
+                    <div class="stat-icon danger">
+                        <i class="fas fa-box"></i>
+                    </div>
+                </div>
+                <div class="progress-modern">
+                    <div class="progress-bar-modern" style="width: 95%; background: linear-gradient(90deg, #ef4444, #f87171);"></div>
+                </div>
+                <div class="stat-change negative">
+                    <i class="fas fa-arrow-down"></i> -2.3% so với tuần trước
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions animate-fade-in" style="animation-delay: 0.5s">
+            <h3><i class="fas fa-bolt me-2"></i>Thao tác nhanh</h3>
+            <div class="actions-grid">
+                <a href="/Admin/AdminProducts/Create" class="action-btn">
+                    <i class="fas fa-plus"></i>
+                    <span>Thêm sản phẩm</span>
+                </a>
+                <a href="/Admin/AdminOrders" class="action-btn" style="background: linear-gradient(135deg, #10b981, #34d399);">
+                    <i class="fas fa-list"></i>
+                    <span>Quản lý đơn hàng</span>
+                </a>
+                <a href="/Admin/AdminCustomers" class="action-btn" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Khách hàng mới</span>
+                </a>
+                <a href="/Admin/AdminTinTucs/Create" class="action-btn" style="background: linear-gradient(135deg, #ef4444, #f87171);">
+                    <i class="fas fa-newspaper"></i>
+                    <span>Viết bài</span>
+                </a>
+                <a href="/Admin/AdminCategories" class="action-btn" style="background: linear-gradient(135deg, #7c3aed, #a855f7);">
+                    <i class="fas fa-tags"></i>
+                    <span>Danh mục</span>
+                </a>
+                <a href="/Admin/Coupon" class="action-btn" style="background: linear-gradient(135deg, #3b82f6, #60a5fa);">
+                    <i class="fas fa-ticket-alt"></i>
+                    <span>Mã giảm giá</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="chart-grid">
+            <!-- Sales Chart -->
+            <div class="chart-card animate-fade-in" style="animation-delay: 0.6s">
+                <div class="chart-header">
+                    <div>
+                        <h3 class="chart-title"><i class="fas fa-chart-bar me-2"></i>Số lượng hàng bán</h3>
+                        <p class="chart-subtitle">Thống kê theo danh mục sản phẩm</p>
+                    </div>
+                </div>
+                <div class="sales-chart">
+                    @if (ViewBag.CategorySales != null)
+                    {
+                        var categorySales = ViewBag.CategorySales as System.Collections.IEnumerable;
+                        if (categorySales != null)
+                        {
+                            foreach (dynamic category in categorySales)
+                            {
+                                try 
+                                {
+                                    var categoryName = category?.CategoryName ?? "Không có tên";
+                                    var totalQuantity = category?.TotalQuantity ?? 0;
+                                    var percentage = ViewBag.MaxSales > 0 ? (int)((totalQuantity * 100) / ViewBag.MaxSales) : 0;
+                                    <div class="sales-bar" style="height: @percentage%;" data-label="@categoryName" title="@totalQuantity sp"></div>
+                                }
+                                catch
+                                {
+                                    <div class="sales-bar" style="height: 10%;" data-label="Lỗi dữ liệu" title="0 sp"></div>
+                                }
+                            }
+                        }
+                        else
+                        {
+                            <div class="sales-bar" style="height: 20%;" data-label="Chưa có dữ liệu"></div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="sales-bar" style="height: 20%;" data-label="Chưa có dữ liệu"></div>
+                    }
+                </div>
+            </div>
+
+            <!-- Revenue Chart -->
+            <div class="chart-card animate-fade-in" style="animation-delay: 0.7s">
+                <div class="chart-header">
+                    <div>
+                        <h3 class="chart-title"><i class="fas fa-chart-line me-2"></i>Doanh thu</h3>
+                        <p class="chart-subtitle">Thống kê doanh thu theo tuần (@DateTime.Now.ToString("MM/yyyy"))</p>
+                    </div>
+                </div>
+                <div class="revenue-table">
+                    @if (ViewBag.WeeklyRevenues != null)
+                    {
+                        var weeklyRevenues = (List<decimal>)ViewBag.WeeklyRevenues;
+                        var maxRevenue = weeklyRevenues.Any() ? weeklyRevenues.Max() : 1;
+                        
+                        for (int i = 0; i < weeklyRevenues.Count; i++)
+                        {
+                            var percentage = maxRevenue > 0 ? (int)((weeklyRevenues[i] * 100) / maxRevenue) : 0;
+                            <div class="revenue-row">
+                                <div>
+                                    <div class="revenue-label">Tuần @(i + 1)</div>
+                                    <div class="revenue-bar">
+                                        <div class="revenue-progress" style="width: @percentage%;"></div>
+                                    </div>
+                                </div>
+                                <div class="revenue-amount">@weeklyRevenues[i].ToString("N0") ₫</div>
+                            </div>
+                        }
+                        
+                        <!-- Tổng doanh thu -->
+                        <div class="revenue-row total-revenue">
+                            <div>
+                                <div class="revenue-label"><strong>Tổng doanh thu</strong></div>
+                                <div class="revenue-bar">
+                                    <div class="revenue-progress" style="width: 100%; background: linear-gradient(90deg, #10b981, #34d399);"></div>
+                                </div>
+                            </div>
+                            <div class="revenue-amount"><strong>@(((decimal)ViewBag.TotalRevenue).ToString("N0")) ₫</strong></div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="revenue-row">
+                            <div>
+                                <div class="revenue-label">Chưa có dữ liệu</div>
+                                <div class="revenue-bar">
+                                    <div class="revenue-progress" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                            <div class="revenue-amount">0 ₫</div>
+                        </div>
+                    }
+                </div>
+            </div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Company Info -->
+        <div class="company-info animate-fade-in" style="animation-delay: 0.8s">
+            <img src="~/assets/img/mainshop.png" alt="H2Fashion" class="company-logo">
+            <h2 class="company-title">H2Fashion</h2>
+            <p class="company-description">
+                <em>"Đặt sự hài lòng của khách hàng là ưu tiên số 1 trong mọi suy nghĩ hành động của mình" là sứ mệnh, là triết lý, chiến lược luôn cùng H2Fashion tiến bước!</em>
+            </p>
+            <div class="mt-4">
+                <div class="row text-center">
+                    <div class="col-md-4">
+                        <div class="h4 text-primary mb-1">@DateTime.Now.Year</div>
+                        <small class="text-muted">Năm thành lập</small>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="h4 text-success mb-1">100+</div>
+                        <small class="text-muted">Sản phẩm</small>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="h4 text-warning mb-1">4.9/5</div>
+                        <small class="text-muted">Đánh giá</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Initialize animations and interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate progress bars
+            setTimeout(() => {
+                document.querySelectorAll('.progress-bar-modern, .revenue-progress').forEach(bar => {
+                    bar.style.transition = 'width 1.5s ease-in-out';
+                });
+            }, 500);
+
+            // Add hover effects to stat cards
+            document.querySelectorAll('.stat-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-8px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+            });
+
+            // Add click animation to action buttons
+            document.querySelectorAll('.action-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = 'translateY(-3px)';
+                    }, 150);
+                });
+            });
+
+            // Sales chart hover effects
+            document.querySelectorAll('.sales-bar').forEach(bar => {
+                bar.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scaleY(1.1)';
+                    
+                    // Show tooltip
+                    const tooltip = document.createElement('div');
+                    tooltip.className = 'tooltip-modern';
+                    tooltip.textContent = this.getAttribute('title');
+                    tooltip.style.position = 'absolute';
+                    tooltip.style.zIndex = '1000';
+                    tooltip.style.opacity = '0';
+                    
+                    document.body.appendChild(tooltip);
+                    
+                    const rect = this.getBoundingClientRect();
+                    tooltip.style.left = rect.left + (rect.width / 2) - (tooltip.offsetWidth / 2) + 'px';
+                    tooltip.style.top = rect.top - tooltip.offsetHeight - 10 + 'px';
+                    
+                    setTimeout(() => {
+                        tooltip.style.opacity = '1';
+                    }, 100);
+                    
+                    this._tooltip = tooltip;
+                });
+                
+                bar.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scaleY(1)';
+                    
+                    if (this._tooltip) {
+                        this._tooltip.remove();
+                        this._tooltip = null;
+                    }
+                });
+            });
+
+            // Auto-refresh stats every 30 seconds (optional)
+            // setInterval(refreshStats, 30000);
+        });
+
+        function refreshStats() {
+            // Add AJAX call to refresh statistics
+            console.log('Refreshing stats...');
+        }
+
+        // Add real-time updates simulation
+        function simulateRealTimeUpdates() {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach(stat => {
+                const currentValue = parseInt(stat.textContent);
+                const change = Math.floor(Math.random() * 3) - 1; // -1, 0, or 1
+                if (change !== 0) {
+                    stat.textContent = currentValue + change;
+                    stat.style.color = change > 0 ? '#10b981' : '#ef4444';
+                    setTimeout(() => {
+                        stat.style.color = '';
+                    }, 2000);
+                }
+            });
+        }
+
+        // Simulate updates every 10 seconds
+        // setInterval(simulateRealTimeUpdates, 10000);
+    </script>
+}
